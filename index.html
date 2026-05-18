@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spokesman Archive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --navy: #002244;
+    --navy-light: #003366;
+    --navy-faint: #001830;
+    --white: #ffffff;
+    --cream: #f8f5ef;
+    --gold: #c9a84c;
+    --text-muted: #8899aa;
+    --border: rgba(0,34,68,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .logo-text h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 32px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  .logo-text p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .header-nav {
+    display: flex;
+    padding: 0 40px;
+  }
+  .nav-link {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    color: rgba(255,255,255,0.65);
+    padding: 12px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--white);
+    border-bottom-color: var(--gold);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .volumes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+
+  .volume-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.25s;
+    box-shadow: 0 1px 3px rgba(0,34,68,0.06);
+    animation: fadeUp 0.4s ease both;
+  }
+  .volume-card:hover {
+    box-shadow: 0 6px 24px rgba(0,34,68,0.12);
+    transform: translateY(-2px);
+    border-color: var(--navy);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .volume-card-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .volume-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .volume-year {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .volume-card-body { padding: 18px 20px; }
+
+  .volume-description {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .folder-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 9px 16px;
+    border-radius: 5px;
+    transition: background 0.2s;
+  }
+  .folder-btn:hover { background: var(--navy-light); }
+  .folder-btn svg { flex-shrink: 0; }
+
+  .volume-footer {
+    padding: 10px 20px 14px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .issue-count { font-size: 12px; color: var(--text-muted); }
+
+  .about-band {
+    background: var(--navy); color: var(--white);
+    border-radius: 8px; padding: 28px 36px;
+    margin-top: 48px; display: flex; align-items: center; gap: 28px;
+  }
+  .about-band-text h3 {
+    font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px;
+  }
+  .about-band-text p {
+    font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; max-width: 600px;
+  }
+  .about-icon { font-size: 40px; opacity: 0.5; flex-shrink: 0; }
+
+  footer {
+    background: var(--navy-faint);
+    color: rgba(255,255,255,0.45);
+    text-align: center; padding: 20px;
+    font-size: 12px; margin-top: 60px;
+    border-top: 3px solid var(--gold);
+  }
+  footer span { color: var(--gold); }
+
+  /* ─── MOBILE RESPONSIVE ─────────────────────────────────────────────────── */
+  @media (max-width: 680px) {
+
+    /* Header: stack logo and search vertically */
+    .header-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 20px;
+    }
+
+    .logo-img {
+      width: 44px;
+      height: 44px;
+    }
+
+    .logo-text h1 {
+      font-size: 24px;
+    }
+
+    .logo-text p {
+      font-size: 11px;
+    }
+
+    /* Nav: allow horizontal scroll instead of wrapping */
+    .header-nav {
+      padding: 0 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .header-nav::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      padding: 10px 12px;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main content */
+    main {
+      padding: 24px 16px;
+    }
+
+    /* Single column grid */
+    .volumes-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Section header */
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    /* About band: stack vertically, hide icon */
+    .about-band {
+      flex-direction: column;
+      padding: 22px 20px;
+      gap: 12px;
+    }
+    .about-icon { display: none; }
+
+    .about-band-text h3 { font-size: 17px; }
+    .about-band-text p { font-size: 12px; }
+
+    /* Footer */
+    footer { font-size: 11px; padding: 16px 12px; line-height: 1.8; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-area">
+      <img class="logo-img" src="data:image/png;base64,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" alt="The Spokesman logo">
+      <div class="logo-text">
+        <h1>the Spokesman</h1>
+        <p>Uplifting the voices of PDS · Archive</p>
+      </div>
+    </div>
+  </div>
+  <div class="header-nav">
+    <div class="nav-link active" onclick="showHome(this)">Home</div>
+    <div class="nav-link" onclick="filterDecade('2020s', this)">2020<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="filterDecade('2010s', this)">2010<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="filterDecade('2000s', this)">2000<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="filterDecade('1990s', this)">1990<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="filterDecade('1980s', this)">1980<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="filterDecade('1970s', this)">1970<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="filterDecade('1960s', this)">1960<span style="text-transform:none">s</span></div>
+    <div class="nav-link" onclick="showAbout(this)">About</div>
+  </div>
+</header>
+
+<main>
+
+  <div id="browseView" style="display:none">
+    <div class="section-header">
+      <div class="section-title">Browse by Volume</div>
+      <div class="section-subtitle" id="volumeCount">Showing all volumes</div>
+    </div>
+
+    <div class="volumes-grid" id="volumesGrid"></div>
+  </div>
+
+  <div id="welcomeView">
+    <div style="max-width:680px; margin: 60px auto 0; text-align:center; padding: 0 16px;">
+      <h2 style="font-family:'Playfair Display', serif; font-size:38px; font-weight:900; color:var(--navy); line-height:1.15; margin-bottom:20px;">Welcome to <em>the Spokesman</em>'s Archive</h2>
+      <div style="width:60px; height:3px; background:var(--gold); margin:0 auto 28px;"></div>
+      <p style="font-size:15px; line-height:1.8; color:var(--navy); opacity:0.75; margin-bottom:40px;"><em>The Spokesman</em> has been uplifting Princeton Day School student voices since 1965. This digital archive collects scanned issues organized by volume and decade, making sixty years of school history searchable and accessible.</p>
+      <div style="background:var(--white); border:1px solid var(--border); border-radius:10px; padding:28px 32px; box-shadow:0 2px 12px rgba(0,34,68,0.07); text-align:left;">
+        <p style="font-family:'Playfair Display', serif; font-size:16px; font-weight:700; color:var(--navy); margin-bottom:16px;">Explore the Archive</p>
+        <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;">
+          <div style="color:var(--gold); font-size:18px; font-weight:700; flex-shrink:0; line-height:1.4;">&#8594;</div>
+          <p style="font-size:13px; line-height:1.7; color:var(--navy); opacity:0.8;">Use the <strong>decade tabs</strong> in the navigation bar above to browse volumes from that era.</p>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;">
+          <div style="color:var(--gold); font-size:18px; font-weight:700; flex-shrink:0; line-height:1.4;">&#8594;</div>
+          <p style="font-size:13px; line-height:1.7; color:var(--navy); opacity:0.8;">Click <strong>Browse Issues</strong> on any volume card to open that volume's folder in Google Drive. <em>Note: access requires a PDS school account.</em></p>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;">
+          <div style="color:var(--gold); font-size:18px; font-weight:700; flex-shrink:0; line-height:1.4;">&#8594;</div>
+          <p style="font-size:13px; line-height:1.7; color:var(--navy); opacity:0.8;">Issues are still being scanned, so not all volumes will be fully accessible yet. To request an expedited scanning process for a specific issue, please reach out to <em>the Spokesman</em>'s current Editor-in-Chiefs. Their emails can be found at <a href="https://thespokesman.net" target="_blank" rel="noopener" style="color:var(--navy);font-weight:500;text-decoration:underline;">thespokesman.net</a>.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="aboutView" style="display:none">
+    <div class="about-band">
+      <div class="about-icon">🗞</div>
+      <div class="about-band-text">
+        <h3>About the Archive</h3>
+        <p><em>The Spokesman</em> has been uplifting Princeton Day School student voices since 1965. This digital archive is an ongoing project that was initiated by Amy Lin '26. The website was created with the assistance of AI, and previous issues are still being scanned. If you would like to request a specific issue or provide feedback, please reach out to <em>the Spokesman</em>'s current Editor-in-Chiefs. Their emails can be found on <em>the Spokesman</em>'s official news site, <a href="https://thespokesman.net" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">thespokesman.net</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p><em>The Spokesman</em>'s Digital Archive &nbsp;·&nbsp; <span>Est. 2026</span> &nbsp;·&nbsp; Maintained by <em>the Spokesman</em>'s student staff</p>
+</footer>
+
+<script>
+// ─── VOLUME DATA ──────────────────────────────────────────────────────────────
+// TO ADD A NEW VOLUME: copy one object below, fill in vol, year, decade,
+// issueCount (how many issues are available), and folderUrl (the Google Drive
+// folder share link for that volume).
+const volumes = [
+  { vol: 61, year: 2025, decade: "2020s", folderUrl: "https://drive.google.com/drive/folders/12aiI6dt1Wgywr-qXkXoRqQWLGxqfPhD6" },
+  { vol: 60, year: 2024, decade: "2020s", folderUrl: "https://drive.google.com/drive/folders/1nrAqErU5t4C0XkLAkk5eq4hMUmeYGPXC" },
+  { vol: 59, year: 2023, decade: "2020s", folderUrl: "https://drive.google.com/drive/folders/12ajno5Mf0wGmFaXJj7wja3kkR-Tjk73R" },
+  { vol: 58, year: 2022, decade: "2020s", folderUrl: "https://drive.google.com/drive/folders/1FZanRQZ377RQBs3UGHQPR0bGeehFMtup" },
+  { vol: 57, year: 2021, decade: "2020s", folderUrl: "https://drive.google.com/drive/folders/1e5nx6kMTvXvJXkbUUqN7UMyfNkV1aUyA" },
+  { vol: 56, year: 2020, decade: "2020s", folderUrl: "https://drive.google.com/drive/folders/1eem61leW1CveQ_AjfVnGzKfNz3qsvTVl" },
+  { vol: 55, year: 2019, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1F6N1ui7jOfhCxnq6DlChWkQbSIu06P97" },
+  { vol: 54, year: 2018, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/17o5dVoWQF3L_QwZd3A2YFZG9eIgQU3co" },
+  { vol: 53, year: 2017, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/10IkQHQp_s06EWyVm9LUlsrJkunlRbvwZ" },
+  { vol: 52, year: 2016, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1PYLLwSIqU3HtVuJfy6CRmDfhGjKJEDpZ" },
+  { vol: 51, year: 2015, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1mIL4JomNop5cnvwruK5gvuwiv-UpZzNT" },
+  { vol: 50, year: 2014, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1E7f6wSyq1G38h7AaESzFnvupPoqHJhaW" },
+  { vol: 49, year: 2013, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1iBpJ4fy1lBw-4jpISuJIjs0VvwHTThHQ" },
+  { vol: 48, year: 2012, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1bETcChh2VDq6sNJ3zmNq5D_MGq8TWWuU" },
+  { vol: 47, year: 2011, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/1cFK80uakvCAURpOWz2fIPQ5GPnvsTk5E" },
+  { vol: 46, year: 2010, decade: "2010s", folderUrl: "https://drive.google.com/drive/folders/13IvxSO7SmeNqM-GKgnGZ_qhZ3gq72_jY" },
+  { vol: 45, year: 2009, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1SXpQ4UntRsV0lk-4D9afW1DBGjFArr1O" },
+  { vol: 44, year: 2008, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1d_bmglbntIN-uOszJWcaDrLBARWibdPk" },
+  { vol: 43, year: 2007, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1omECmu6Iue4IG8TLnRWs1tF_Y1BSVxgK" },
+  { vol: 42, year: 2006, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/12lq_7jtQu84c0E45HlEXTquRsFlaT7E7" },
+  { vol: 41, year: 2005, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1KYMTw037mPoxyyEm7OIFkdnliyuqRkDh" },
+  { vol: 40, year: 2004, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1AJ3nPzKV1C5sFvdN0TLO2VdKYICOlfa_" },
+  { vol: 39, year: 2003, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1dhmW9aHiiRToUhKSs-7BJRVQz6hZ3PvO" },
+  { vol: 38, year: 2002, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1JEf_h1iqodLmC0TLa6RHuXt9JCSLBJP-" },
+  { vol: 37, year: 2001, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1sCSUs7P7eG6cKOFX4T62_DiPFrKXVCJh" },
+  { vol: 36, year: 2000, decade: "2000s", folderUrl: "https://drive.google.com/drive/folders/1rdWr-ks_L10bcp_kkaTmTkbGLv4iruDt" },
+  { vol: 35, year: 1999, decade: "1990s", folderUrl: "https://drive.google.com/drive/folders/1WxTJ5e78ghZ4ef2DiBq1t1yLyN9Todkn" },
+];
+
+// ─── RENDER VOLUMES ───────────────────────────────────────────────────────────
+function renderVolumes(filter = 'all') {
+  const grid = document.getElementById('volumesGrid');
+  const countEl = document.getElementById('volumeCount');
+  const filtered = filter === 'all' ? volumes : volumes.filter(v => v.decade === filter);
+  countEl.textContent = `${filtered.length} volume${filtered.length !== 1 ? 's' : ''} found`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p style="color:var(--text-muted);font-size:14px;padding:20px 0">No volumes scanned yet for this decade.</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((v, i) => {
+    const folderIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+
+    return `
+      <div class="volume-card" style="animation-delay:${i * 0.05}s">
+        <div class="volume-card-header">
+          <div class="volume-number">Volume ${v.vol}</div>
+          <div class="volume-year">${v.year}–${v.year + 1}</div>
+        </div>
+        <div class="volume-card-body">
+          <a class="folder-btn" href="${v.folderUrl}" target="_blank" rel="noopener">
+            ${folderIcon} Browse Issues
+          </a>
+        </div>
+        <div class="volume-footer">
+          <span class="issue-count">Opens in Google Drive</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function showHome(el) {
+  document.getElementById('welcomeView').style.display = 'block';
+  document.getElementById('browseView').style.display = 'none';
+  document.getElementById('aboutView').style.display = 'none';
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function filterDecade(decade, el) {
+  document.getElementById('welcomeView').style.display = 'none';
+  document.getElementById('browseView').style.display = 'block';
+  document.getElementById('aboutView').style.display = 'none';
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  renderVolumes(decade);
+}
+
+function showAbout(el) {
+  document.getElementById('welcomeView').style.display = 'none';
+  document.getElementById('browseView').style.display = 'none';
+  document.getElementById('aboutView').style.display = 'block';
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Home view is shown by default; renderVolumes() is called when a decade tab is selected.
+</script>
+</body>
+</html>
